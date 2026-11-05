@@ -1,0 +1,45 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<nav class="bottom-nav" aria-label="移动端主导航">
+    <c:choose>
+        <c:when test="${sessionScope.currentUser.role == 'STUDENT'}">
+            <a class="${activeNav == 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/dashboard">
+                <i data-lucide="house"></i><span>首页</span>
+            </a>
+            <a class="${activeNav == 'appointment' || activeNav == 'appointments' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/appointments">
+                <i data-lucide="calendar-check"></i><span>预约</span>
+            </a>
+            <a class="${activeNav == 'treehole' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/treehole">
+                <i data-lucide="trees"></i><span>树洞</span>
+            </a>
+            <a class="${activeNav == 'records' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/records">
+                <i data-lucide="notebook-pen"></i><span>记录</span>
+            </a>
+        </c:when>
+        <c:when test="${sessionScope.currentUser.role == 'COUNSELOR'}">
+            <a class="${activeNav == 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/counselor/dashboard">
+                <i data-lucide="layout-dashboard"></i><span>工作台</span>
+            </a>
+            <a class="${activeNav == 'appointments' ? 'active' : ''}" href="${pageContext.request.contextPath}/counselor/appointments">
+                <i data-lucide="calendar-range"></i><span>日程</span>
+            </a>
+            <a class="${activeNav == 'treehole' ? 'active' : ''}" href="${pageContext.request.contextPath}/counselor/treehole">
+                <i data-lucide="message-circle-heart"></i><span>树洞</span>
+            </a>
+        </c:when>
+        <c:otherwise>
+            <a class="${activeNav == 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/dashboard">
+                <i data-lucide="chart-no-axes-combined"></i><span>概览</span>
+            </a>
+            <a class="${activeNav == 'appointments' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/appointments">
+                <i data-lucide="calendar-days"></i><span>预约</span>
+            </a>
+            <a class="${activeNav == 'treehole' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/treehole">
+                <i data-lucide="shield-check"></i><span>审核</span>
+            </a>
+            <a class="${activeNav == 'users' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/users">
+                <i data-lucide="users-round"></i><span>用户</span>
+            </a>
+        </c:otherwise>
+    </c:choose>
+</nav>

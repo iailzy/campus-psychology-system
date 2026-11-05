@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+*.log
+.DS_Store
+campus-psychology-system-submit.zip
+.runtime/

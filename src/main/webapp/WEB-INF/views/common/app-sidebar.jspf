@@ -1,0 +1,81 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<aside class="app-sidebar" aria-label="主导航">
+    <a class="brand" href="${pageContext.request.contextPath}${sessionScope.currentUser.role == 'ADMIN' ? '/admin/dashboard' : sessionScope.currentUser.role == 'COUNSELOR' ? '/counselor/dashboard' : '/student/dashboard'}">
+        <span class="brand-mark"><i data-lucide="sprout"></i></span>
+        <span class="brand-copy">
+            <strong>心屿</strong>
+            <small>Campus Care</small>
+        </span>
+    </a>
+
+    <nav class="sidebar-nav">
+        <c:choose>
+            <c:when test="${sessionScope.currentUser.role == 'STUDENT'}">
+                <a class="nav-item ${activeNav == 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/dashboard">
+                    <i data-lucide="house"></i><span>今日空间</span>
+                </a>
+                <a class="nav-item ${activeNav == 'appointment' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/appointment">
+                    <i data-lucide="calendar-plus"></i><span>预约咨询</span>
+                </a>
+                <a class="nav-item ${activeNav == 'appointments' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/appointments">
+                    <i data-lucide="calendar-check"></i><span>我的预约</span>
+                </a>
+                <a class="nav-item ${activeNav == 'assessments' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/assessments">
+                    <i data-lucide="heart-pulse"></i><span>心理测评</span>
+                </a>
+                <a class="nav-item ${activeNav == 'treehole' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/treehole">
+                    <i data-lucide="trees"></i><span>匿名树洞</span>
+                </a>
+                <a class="nav-item ${activeNav == 'records' ? 'active' : ''}" href="${pageContext.request.contextPath}/student/records">
+                    <i data-lucide="notebook-pen"></i><span>咨询记录</span>
+                </a>
+                <a class="nav-item ${activeNav == 'profile' ? 'active' : ''}" href="${pageContext.request.contextPath}/profile">
+                    <i data-lucide="user-round"></i><span>个人中心</span>
+                </a>
+            </c:when>
+            <c:when test="${sessionScope.currentUser.role == 'COUNSELOR'}">
+                <a class="nav-item ${activeNav == 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/counselor/dashboard">
+                    <i data-lucide="layout-dashboard"></i><span>工作台</span>
+                </a>
+                <a class="nav-item ${activeNav == 'appointments' ? 'active' : ''}" href="${pageContext.request.contextPath}/counselor/appointments">
+                    <i data-lucide="calendar-range"></i><span>预约与日程</span>
+                </a>
+                <a class="nav-item ${activeNav == 'assessments' ? 'active' : ''}" href="${pageContext.request.contextPath}/counselor/assessments">
+                    <i data-lucide="heart-pulse"></i><span>测评关注</span>
+                </a>
+                <a class="nav-item ${activeNav == 'treehole' ? 'active' : ''}" href="${pageContext.request.contextPath}/counselor/treehole">
+                    <i data-lucide="message-circle-heart"></i><span>树洞回应</span>
+                </a>
+                <a class="nav-item ${activeNav == 'profile' ? 'active' : ''}" href="${pageContext.request.contextPath}/profile">
+                    <i data-lucide="user-round"></i><span>个人中心</span>
+                </a>
+            </c:when>
+            <c:otherwise>
+                <a class="nav-item ${activeNav == 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/dashboard">
+                    <i data-lucide="chart-no-axes-combined"></i><span>数据概览</span>
+                </a>
+                <a class="nav-item ${activeNav == 'appointments' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/appointments">
+                    <i data-lucide="calendar-days"></i><span>预约总览</span>
+                </a>
+                <a class="nav-item ${activeNav == 'treehole' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/treehole">
+                    <i data-lucide="shield-check"></i><span>树洞审核</span>
+                </a>
+                <a class="nav-item ${activeNav == 'users' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/users">
+                    <i data-lucide="users-round"></i><span>用户与权限</span>
+                </a>
+                <a class="nav-item ${activeNav == 'profile' ? 'active' : ''}" href="${pageContext.request.contextPath}/profile">
+                    <i data-lucide="user-round"></i><span>个人中心</span>
+                </a>
+            </c:otherwise>
+        </c:choose>
+    </nav>
+
+    <a class="sidebar-support" href="${pageContext.request.contextPath}/help">
+        <i data-lucide="heart-handshake"></i>
+        <div>
+            <strong>你并不孤单</strong>
+            <p>危机支持 · 心理援助热线<br>12356 / 120</p>
+        </div>
+    </a>
+</aside>
